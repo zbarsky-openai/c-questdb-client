@@ -34,7 +34,8 @@ chrono = { version = "0.4.40", optional = true }
 
 # Review each new ureq minor release before widening this range.
 # The HTTP sender relies on ureq::unversioned, which can change between minor releases.
-ureq = { version = "3.1.2, <3.3.0", default-features = false, optional = true }
+# Pin the release commit so this backport can coexist with registry ureq 3.2.
+ureq = { git = "https://github.com/algesten/ureq", rev = "3334a22684b9fef6e84753523322886c5bb5b538", version = "3.6.0, <3.7.0", default-features = false, optional = true }
 serde_json = { version = "1", optional = true }
 questdb-confstr = "0.1.1"
 rand = { version = "0.9.0", optional = true }
